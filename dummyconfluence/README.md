@@ -1,6 +1,25 @@
 # Confluence-like Collaborative Documentation Platform
 
-A real-time collaborative documentation platform built with Spring Boot (backend) and React (frontend), featuring rich text editing, version history, comments, and permissions.
+A real-time collaborative documentation platform built with Spring Boot (backend) and React (frontend).
+This application allows multiple users to create spaces, manage pages, collaborate in real-time, maintain version history, add inline comments, and enforce fine-grained page-level permissions.
+
+## Overview
+
+This project demonstrates the implementation of:
+
+Stateless JWT authentication
+
+Role-based and page-level permission control
+
+Real-time collaboration using WebSockets (STOMP)
+
+Version history with restore functionality
+
+Inline comment threads
+
+Rich text editing with structured JSON content
+
+The goal of this project is to build an industry-level collaborative documentation system with proper backend enforcement, scalability considerations, and clean architecture.
 
 ## Tech Stack
 
@@ -22,6 +41,33 @@ A real-time collaborative documentation platform built with Spring Boot (backend
 - TipTap Rich Text Editor
 - Zustand (State Management)
 - SockJS + STOMP (WebSocket)
+
+## Architecture
+Frontend (React + TipTap)
+        |
+        | REST API (JWT Authentication)
+        v
+Backend (Spring Boot)
+        |
+        | JPA/Hibernate
+        v
+MySQL Database
+
+WebSocket (STOMP) used for real-time collaboration
+
+# Key Architectural Decisions
+
+Stateless backend using JWT
+
+Clean layered architecture (Controller → Service → Repository)
+
+Page-level permission enforcement on backend
+
+JSON-based content storage for rich text editor
+
+Auto-versioning on every page update
+
+WebSocket-based live synchronization
 
 ## Features
 
