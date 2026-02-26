@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: confluence-backend
+
+  datasource:
+    url: "jdbc:mysql://localhost:3306/confluence_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true"
+    username: root
+    password: Garvit@822105
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  jackson:
+    serialization:
+      INDENT_OUTPUT: true
+
+  websocket:
+    allowed-origins: "http://localhost:5173"
+
+server:
+  port: 8080
+
+jwt:
+  secret: your-secret-key-change-in-production-min-256-bits
+  access:
+    expiration: 900000
+  refresh:
+    expiration: 604800000
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
